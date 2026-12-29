@@ -28,8 +28,8 @@
   .top{text-align:center;padding-top:38px;background:#000}
   .top hr{border:0;border-top:1px solid #9a9a9a;max-width:850px;margin:34px auto 0}
   .top .logo{width:430px;max-width:80%;margin:34px auto 0}
-  .hero{position:relative;height:430px;margin:120px 0 90px;background:#000 url(banner.jpg) center 47%/cover no-repeat}
-  .hero .band{position:absolute;left:0;right:0;top:76%;transform:translateY(-50%);background:#000;padding:8px 20px;text-align:center}
+  .hero{position:relative;height:clamp(430px,36vw,640px);margin:120px 0 90px;background:#000 url(banner.jpg) center 40%/cover no-repeat}
+  .hero .band{position:absolute;left:0;right:0;top:80%;transform:translateY(-50%);background:#000;padding:8px 20px;text-align:center}
   .hero h1{font-size:56px;line-height:1.25;max-width:900px;margin:0 auto}
 
   /* Mission (white) */
@@ -58,6 +58,10 @@
   .center{text-align:center}
   .schedule{padding:60px 20px 90px}
   .schedule h2,.pricing h2{font-size:40px}
+  .winter{margin:34px auto 0;max-width:520px;border:1px solid #fff;padding:22px 20px 18px}
+  .winter h3{font-size:24px}
+  .winter p{font-size:16px;line-height:1.6}
+  .winter .starting{font-family:Fahkwang,serif;font-size:20px;margin-top:16px}
   .class{margin-top:40px}
   .class svg{width:70px;height:70px;margin:0 auto 4px}
   .class h3{font-size:22px}
@@ -176,16 +180,26 @@
 
 <section class="schedule center">
   <h2>Class Schedule</h2>
+  <div class="winter" id="winter">
+    <h3>Winter Break Schedule</h3>
+    <p>Through January 10th</p>
+    <p>Tuesdays &amp; Thursdays 10:30-11:30am (ages 7-15)</p>
+    <p class="starting">Starting January 11th:</p>
+  </div>
   <div class="class">
     <svg><use href="#star"/></svg>
     <h3>AP Athletics class</h3>
-    <p>Tuesdays 4-5pm (ages 7-15)</p>
+    <p>Tuesdays 6:30-7:30pm (ages 7-15)</p>
   </div>
   <div class="class">
     <svg><use href="#star"/></svg>
     <h3>AP Athletics Class</h3>
-    <p>Thursdays 4-5pm (ages 7-15)</p>
+    <p>Thursdays 6:30-7:30pm (ages 7-15)</p>
   </div>
+  <script>
+    /* Winter break note hides itself automatically after Jan 10, 2027 */
+    if (new Date() >= new Date(2027,0,11)) document.getElementById('winter').style.display='none';
+  </script>
 </section>
 
 <section class="pricing center">
@@ -247,6 +261,7 @@
     </div>
     <form action="https://formsubmit.co/apathletics23@gmail.com" method="POST" style="margin-top:110px">
       <input type="hidden" name="_subject" value="New message from the AP Athletics website">
+      <input type="hidden" name="_next" id="nextUrl" value="">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="row">
         <div><label for="fn">First Name</label><input id="fn" name="First Name" type="text"></div>
@@ -265,6 +280,8 @@
 </section>
 
 <script>
+  /* After sending the form, come back to this same page (works on GitHub now and on apathletics.org later) */
+  document.getElementById('nextUrl').value = location.href.split('#')[0].split('?')[0] + '#contact';
   function slide(dir){
     const t=document.getElementById('track');
     const step=t.firstElementChild.getBoundingClientRect().width+20;
